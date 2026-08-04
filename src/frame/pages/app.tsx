@@ -4,6 +4,7 @@ import type { AppProps, AppContext } from 'next/app'
 import Head from 'next/head'
 import { ThemeProvider } from '@primer/react'
 import { useRouter } from 'next/router'
+import { Analytics } from '@vercel/analytics/next'
 
 import { initializeEvents } from 'src/events/components/events'
 import {
@@ -118,6 +119,7 @@ const MyApp = ({ Component, pageProps, languagesContext }: MyAppProps) => {
           <Component {...pageProps} />
         </LanguagesContext.Provider>
       </ThemeProvider>
+      <Analytics />
     </>
   )
 }
